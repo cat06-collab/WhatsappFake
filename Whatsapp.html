@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b141a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>WhatsApp</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(circle at 50% 18%, rgba(37, 211, 102, 0.14), transparent 48%),
+        linear-gradient(180deg, #0e1920 0%, #091015 100%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #e9edef;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 340px;
+      padding: 26px 24px 22px;
+      border-radius: 26px;
+      background: rgba(24, 35, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: #8696a0;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #25d366;
+      animation: pulse 0.9s ease-in-out infinite;
+    }
+
+    .card.revealed .dot {
+      animation: none;
+      opacity: 0.7;
+    }
+
+    .bubble {
+      padding: 20px 18px 14px;
+      border-radius: 18px 18px 4px 18px;
+      background: #005c4b;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.2, 0.9, 0.25, 1);
+    }
+
+    .card.revealed .bubble {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .message {
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .meta {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: rgba(233, 237, 239, 0.78);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ticks {
+      color: #53bdeb;
+      font-weight: 700;
+      letter-spacing: -3px;
+      padding-right: 3px;
+    }
+
+    .foot {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #8696a0;
+      opacity: 0;
+      transition: opacity 0.35s ease 0.12s;
+    }
+
+    .card.revealed .foot {
+      opacity: 1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.85); opacity: 0.45; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; }
+      .bubble, .foot { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="status">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="status">Decrittazione chat…</span>
+    </div>
+
+    <div class="bubble">
+      <p class="message">Bastardo/a volevi leggermi le chat</p>
+      <div class="meta">
+        <span id="time">adesso</span>
+        <span class="ticks" aria-label="letto">✓✓</span>
+      </div>
+    </div>
+
+    <p class="foot">Rimetti giù il telefono, fenomeno.</p>
+  </main>
+
+  <script>
+    const card = document.getElementById("card");
+    const status = document.getElementById("status");
+    const time = document.getElementById("time");
+
+    time.textContent = new Date().toLocaleTimeString("it-IT", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reveal = () => {
+      status.textContent = "Beccato in flagrante";
+      card.classList.add("revealed");
+      if (navigator.vibrate) navigator.vibrate([35, 45, 35]);
+    };
+
+    if (reduce) reveal();
+    else setTimeout(reveal, 650);
+  </script>
+</body>
+</html>
+
+
