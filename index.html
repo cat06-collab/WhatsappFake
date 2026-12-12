@@ -16,7 +16,7 @@
       min-height: 100dvh;
       display: grid;
       place-items: center;
-      padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+      padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
       background:
         radial-gradient(circle at 50% 18%, rgba(37, 211, 102, 0.14), transparent 48%),
         linear-gradient(180deg, #0e1920 0%, #091015 100%);
@@ -26,9 +26,9 @@
 
     .card {
       width: 100%;
-      max-width: 340px;
-      padding: 26px 24px 22px;
-      border-radius: 26px;
+      max-width: 420px;
+      padding: 34px 26px 28px;
+      border-radius: 30px;
       background: rgba(24, 35, 42, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.09);
       backdrop-filter: blur(14px);
@@ -42,16 +42,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 10px;
+      margin-bottom: 24px;
       color: #8696a0;
-      font-size: 0.8rem;
+      font-size: clamp(0.95rem, 3.8vw, 1.08rem);
       font-weight: 500;
     }
 
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: #25d366;
       animation: pulse 0.9s ease-in-out infinite;
@@ -63,8 +63,8 @@
     }
 
     .bubble {
-      padding: 20px 18px 14px;
-      border-radius: 18px 18px 4px 18px;
+      padding: 26px 22px 18px;
+      border-radius: 22px 22px 6px 22px;
       background: #005c4b;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
       opacity: 0;
@@ -78,20 +78,20 @@
     }
 
     .message {
-      font-size: 1.32rem;
+      font-size: clamp(1.55rem, 6.8vw, 1.95rem);
       font-weight: 700;
-      line-height: 1.32;
+      line-height: 1.28;
       letter-spacing: -0.015em;
       text-wrap: balance;
     }
 
     .meta {
-      margin-top: 10px;
+      margin-top: 14px;
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 6px;
-      font-size: 0.74rem;
+      gap: 7px;
+      font-size: 0.88rem;
       color: rgba(233, 237, 239, 0.78);
       font-variant-numeric: tabular-nums;
     }
@@ -104,9 +104,9 @@
     }
 
     .foot {
-      margin-top: 16px;
+      margin-top: 22px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: clamp(0.95rem, 3.9vw, 1.08rem);
       color: #8696a0;
       opacity: 0;
       transition: opacity 0.35s ease 0.12s;
@@ -167,5 +167,3 @@
   </script>
 </body>
 </html>
-
-
